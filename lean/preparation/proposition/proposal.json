@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A graph $G=(V,E)$ is finite and simple, with $|V|=19$ and $E\\ne\\varnothing$. It may be disconnected and may have isolated vertices. For a positive integer $w$, an interval $w$-coloring is an edge-coloring $\\alpha:E\\to\\{1,\\ldots,w\\}$ such that:",
+      "id": "order-and-positive-span",
+      "lean_fragment": "0 < w ∧\n    ∃ (edges : Finset (Fin 19 × Fin 19)) (color : Fin 19 × Fin 19 → ℕ)\n      (first stop : Fin 19 → ℕ),\n      (∀ e ∈ edges, e.1 < e.2) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- Distinct edges incident to the same vertex have distinct colors.\n- Every color $t\\in\\{1,\\ldots,w\\}$ occurs on at least one edge in the entire graph.",
+      "id": "proper-and-surjective-palette",
+      "lean_fragment": "(∀ e ∈ edges, 1 ≤ color e ∧ color e ≤ w) ∧\n      (∀ e ∈ edges, ∀ f ∈ edges, ∀ v : Fin 19,\n        (v = e.1 ∨ v = e.2) → (v = f.1 ∨ v = f.2) →\n        color e = color f → e = f) ∧\n      (∀ t : ℕ, 1 ≤ t → t ≤ w → ∃ e ∈ edges, color e = t) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For each nonisolated vertex $v$, the set $\\{\\alpha(e):e\\in E,\\ v\\in e\\}$ consists of consecutive integers. An isolated vertex has empty spectrum.",
+      "id": "vertex-spectrum",
+      "lean_fragment": "(∀ v : Fin 19, ∀ t : ℕ,\n        (∃ e ∈ edges, color e = t ∧ (v = e.1 ∨ v = e.2)) ↔\n          first v ≤ t ∧ t < stop v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $M(n)$ be the maximum span of an interval edge-coloring among all interval-colorable simple graphs on exactly $n$ vertices with at least one edge. Let $T(x)=\\sum_{j=0}^{\\infty}2^{-j}\\operatorname{dist}(2^jx,\\mathbb Z)$ be the Takagi function, and put $D(n)=\\lceil nT(1/n)\\rceil$ and $W^*(n)=2n-2-D(n)$.\n\nDoes the equality $M(19)=W^*(19)$ hold? By Lin's ceiling evaluation in Lemma 3.6, $q=\\lceil\\log_2 19\\rceil=5$, $D(19)=5$, and $W^*(19)=31$. Thus the question is whether an interval edge-coloring on 19 vertices attains span $31$, the universal upper bound.",
+      "id": "takagi-bound",
+      "lean_fragment": "def lin19WStar : ℕ :=\n  2 * 19 - 2 - (5 + if 3 * 2 ^ (5 - 2) < 19 ∧ 19 < 2 ^ 5 then 1 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each interval-colorable $G$, $W(G)$ is its greatest attainable span $w$. The maximum of $W(G)$ over the indicated graphs is $M(19)$. The Lean target labels the whole vertex set by $\\operatorname{Fin}(19)$ and represents an undirected edge by its increasing endpoint pair. The interval at each vertex is represented as a half-open integer interval $[a_v,b_v)\\cap\\mathbb Z$, which is empty when $a_v=b_v$. The exact equality is expressed by requiring $W^*(19)$ to be the greatest attainable positive span.",
+      "id": "greatest-attainable-span",
+      "lean_fragment": "IsGreatest {w : ℕ | lin19Attainable w} lin19WStar",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7ce5257b3e66bd408f4ac9608bd4d70488704aa1",
+  "reading": {
+    "en": {
+      "contribution": "Record the exact order-19 equality question with a Lean target that requires attainment at 31 and an upper bound over all attainable spans.",
+      "credit": "Yu-Chia Lin posed the odd-order question in arXiv:2612.05310v1 (3 December 2026), §11, printed p. 31, and proved the sandwich in Theorems 1.1–1.2 and Lemma 3.6. The TrureTuring project subsequently proved the order-19 equality in IntervalOrder19.exactOptimum19 at revision 6a75e45ffa17e072af804ba14016546336421869.",
+      "motivation": "Lin asks which odd orders attain the Takagi upper bound. At order 19 the preprint bounds the extremal span between 30 and 31.",
+      "statement": "Let $M(n)$ be the maximum span of an interval edge-coloring among all interval-colorable simple graphs on exactly $n$ vertices with at least one edge. Let $T(x)=\\sum_{j=0}^{\\infty}2^{-j}\\operatorname{dist}(2^jx,\\mathbb Z)$ be the Takagi function, and put $D(n)=\\lceil nT(1/n)\\rceil$ and $W^*(n)=2n-2-D(n)$.\n\nDoes the equality $M(19)=W^*(19)$ hold? By Lin's ceiling evaluation in Lemma 3.6, $q=\\lceil\\log_2 19\\rceil=5$, $D(19)=5$, and $W^*(19)=31$. Thus the question is whether an interval edge-coloring on 19 vertices attains span $31$, the universal upper bound.",
+      "title": "Lin’s Order-19 Equality Question for Interval Edge-Coloring"
+    },
+    "zh": {
+      "contribution": "登记 19 阶等号问题。Lean 目标要求跨度 31 可达，并且所有可达跨度均至多为 31。",
+      "credit": "Yu-Chia Lin 在 2026 年 12 月 3 日的预印本 arXiv:2612.05310v1 第 11 节（印刷页 31）提出奇数阶问题，并在定理 1.1–1.2 与引理 3.6 给出上下界。TrureTuring 项目随后在固定提交 6a75e45ffa17e072af804ba14016546336421869 以 IntervalOrder19.exactOptimum19 证明 19 阶等号。",
+      "motivation": "Lin 询问哪些奇数阶能够达到 Takagi 上界。原预印本给出 19 阶最大跨度介于 30 与 31 之间。",
+      "statement": "设 $M(n)$ 为恰有 $n$ 个顶点、至少有一条边的所有可区间边着色简单图的区间边着色最大跨度。记 Takagi 函数为 $T(x)=\\sum_{j=0}^{\\infty}2^{-j}\\operatorname{dist}(2^jx,\\mathbb Z)$，并定义 $D(n)=\\lceil nT(1/n)\\rceil$ 及 $W^*(n)=2n-2-D(n)$。\n\n等式 $M(19)=W^*(19)$ 是否成立？由 Lin 的引理 3.6 中的上取整公式可得 $q=\\lceil\\log_2 19\\rceil=5$、$D(19)=5$ 及 $W^*(19)=31$。因此问题在于，能否在 19 个顶点的图上达到普适跨度上界 $31$。",
+      "title": "Lin 的 19 阶区间边着色等号问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-055218-C99A-LinOrder19IntervalEdgeColoringEquality",
+  "review_scope": {
+    "boundary_cases": "The positive-span requirement and coverage force a nonempty edge set. Isolates can take first = stop. Disconnected graphs are allowed. The strict threshold 24 < 19 is false, so the indicator in Lemma 3.6 is zero.",
+    "correspondence": {
+      "conclusion": "The greatest attainable positive span is W*(19) = 31. IsGreatest gives both an attaining graph and the universal span bound.",
+      "correspondence": "Relabel any graph by Fin 19, sort each pair of endpoints, and represent each occupied closed interval [s,e] by [s,e+1). An isolate has empty interval. Reverse the construction by forgetting labels and treating each sorted pair as an undirected edge. Maximizing attained spans over all graphs gives the same value as maximizing each graph’s W(G).",
+      "definitions": "Section 1 defines interval w-coloring, W(G), M(n), and W*(n). The Lean carriers label all 19 vertices by Fin 19, encode unordered edges canonically, and use natural-number colors and half-open vertex spectra.",
+      "hypotheses": "Finite simple graphs have exactly 19 vertices and at least one edge. Colors 1 through a positive span occur, and the coloring is locally proper with contiguous spectra. All components and isolated vertices are allowed.",
+      "reviewer": "site-review-p1svGiERFfM3-SWW47cDrqkraleKWQ6dpylty4il5s4",
+      "scope": "Only n = 19. Orders 15, 21 and 23, the general odd-order classification, and the remaining non-divisible clique-restricted cases of M_r(n) have separate scopes.",
+      "source_statement": "Lin, arXiv:2612.05310v1 §11, printed p. 31, concluding perspective, first direction, specialized to n = 19. The second direction concerns the separate clique-restricted M_r(n)."
+    },
+    "dependencies": "The frozen target imports Mathlib. Lin §1, Theorems 1.1–1.2 and Lemma 3.6 justify the original definitions and specialization. The later complete result is in TrureTuring IntervalOrder19.exactOptimum19.",
+    "domains": "Fin 19 is the whole vertex set. Edges are a finite set of increasing pairs, and palette colors, interval endpoints and spans are natural numbers.",
+    "nonvacuity": "A single edge of color 1 with seventeen isolated vertices meets the assumptions. The pinned upstream theorem also constructs a span-31 coloring.",
+    "preparer": "site-publication-7ce5257b3e66bd408f4ac9608bd4d70488704aa1",
+    "reviewer": "site-review-p1svGiERFfM3-SWW47cDrqkraleKWQ6dpylty4il5s4",
+    "source_sha256": "112f553f922b86eaaa41402a0544033a2811ba3232956da8ea585751ff9b8e44",
+    "target_digest": "c38e8f05251bd25c2d11db5a4bb425b80f577d5741f74d203fdf6681f6db2c9b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yu-Chia Lin"
+    ],
+    "locator": "arXiv:2612.05310v1, §11, concluding perspective, printed p. 31, first open direction (odd-order equality M(n)=W*(n), beginning at n=15), restricted to n=19.",
+    "path": "README.md",
+    "prior_credit": "Yu-Chia Lin (2026), Theorems 1.1–1.2 and Lemma 3.6, proves 30 ≤ M(19) ≤ 31. The equality families n=2^j+1 and n=3·2^j+1 do not include 19. Proposition 11.2 settles n=11. The TrureTuring team establishes the exact value M(19)=31 via IntervalOrder19.exactOptimum19 (revision 6a75e45ffa17e072af804ba14016546336421869), with a 152-edge attaining witness and a universal upper bound.",
+    "revision": "7ce5257b3e66bd408f4ac9608bd4d70488704aa1",
+    "sha256": "112f553f922b86eaaa41402a0544033a2811ba3232956da8ea585751ff9b8e44"
+  },
+  "source_digest": "112f553f922b86eaaa41402a0544033a2811ba3232956da8ea585751ff9b8e44",
+  "sources": {
+    "README.md": {
+      "sha256": "112f553f922b86eaaa41402a0544033a2811ba3232956da8ea585751ff9b8e44"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A positive span is attainable on a simple graph with exactly 19 labeled vertices.\nAn increasing endpoint pair records each undirected edge exactly once. -/\ndef lin19Attainable (w : ℕ) : Prop :=\n  0 < w ∧\n    ∃ (edges : Finset (Fin 19 × Fin 19)) (color : Fin 19 × Fin 19 → ℕ)\n      (first stop : Fin 19 → ℕ),\n      (∀ e ∈ edges, e.1 < e.2) ∧\n      (∀ e ∈ edges, 1 ≤ color e ∧ color e ≤ w) ∧\n      (∀ e ∈ edges, ∀ f ∈ edges, ∀ v : Fin 19,\n        (v = e.1 ∨ v = e.2) → (v = f.1 ∨ v = f.2) →\n        color e = color f → e = f) ∧\n      (∀ t : ℕ, 1 ≤ t → t ≤ w → ∃ e ∈ edges, color e = t) ∧\n      (∀ v : Fin 19, ∀ t : ℕ,\n        (∃ e ∈ edges, color e = t ∧ (v = e.1 ∨ v = e.2)) ↔\n          first v ≤ t ∧ t < stop v)\n\n/-- Lin's Takagi bound at n = 19, evaluated via Lemma 3.6 with q = 5. -/\ndef lin19WStar : ℕ :=\n  2 * 19 - 2 - (5 + if 3 * 2 ^ (5 - 2) < 19 ∧ 19 < 2 ^ 5 then 1 else 0)\n\n/-- M(19) = W*(19): the paper's bound is the greatest attainable positive span. -/\ndef wishpool_target_prop : Prop :=\n  IsGreatest {w : ℕ | lin19Attainable w} lin19WStar\n",
+    "state": "preparing",
+    "target_digest": "c38e8f05251bd25c2d11db5a4bb425b80f577d5741f74d203fdf6681f6db2c9b"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The label set includes isolated vertices. The encoding permits disconnected graphs and rules out loops and repeated undirected edges.",
+      "clause": "order-and-positive-span",
+      "conclusion": "Every graph in the stated domain can be encoded and every encoding gives a graph in that domain.",
+      "definitions": "Fin 19 labels the entire graph, and a Finset of increasing pairs encodes a simple undirected edge set.",
+      "dependencies": "Mathlib Fin, Finset and the natural order.",
+      "hypotheses": "w is positive. Every stored pair is strictly increasing, and palette coverage elsewhere implies at least one edge.",
+      "nonvacuity": "A graph consisting of a single edge and seventeen isolates admits span 1.",
+      "quantifiers": "Every attainable span quantifies over some whole graph on exactly 19 labeled vertices and its candidate coloring.",
+      "scope_and_credit": "Graph conventions from Lin v1 §1, restricted to the order in the title.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same color can occur on disjoint edges. Color 0 cannot occur on an edge. At w = 1 the palette consists of one color.",
+      "clause": "proper-and-surjective-palette",
+      "conclusion": "The edge coloring is proper at each vertex and uses the whole palette globally.",
+      "definitions": "Membership of a vertex in an edge is equality to either endpoint. Equal colors at a shared vertex force equality of edges.",
+      "dependencies": "Finset membership, endpoint equality and the order on natural numbers.",
+      "hypotheses": "The color map is used on stored pairs. Each stored color lies in the positive palette.",
+      "nonvacuity": "A single edge colored 1 gives properness and coverage.",
+      "quantifiers": "The target tests each stored edge, every incident pair and all colors 1 through w.",
+      "scope_and_credit": "Lin v1 §1 requires both local properness and use of every color.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an isolate one may take first = stop. Empty mathematical spectra also result when stop < first.",
+      "clause": "vertex-spectrum",
+      "conclusion": "A nonempty vertex spectrum consists of consecutive colors, and the spectrum at an isolate is empty.",
+      "definitions": "The interval is represented by natural endpoints first and stop and the condition first ≤ t < stop.",
+      "dependencies": "Lin v1 §1 and the endpoint convention in §2. Natural colors suffice because the palette is positive.",
+      "hypotheses": "Present edge colors are positive. A source interval with closed endpoints [s,e] is represented by [s,e+1).",
+      "nonvacuity": "The endpoints of a single colored edge may use [1,2). All other vertices can use the empty interval.",
+      "quantifiers": "For every vertex and natural color t, membership in the incident spectrum is equivalent to membership in its interval.",
+      "scope_and_credit": "The target covers the paper’s full spectrum condition, including its permitted isolates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both inequalities in the original indicator are strict. Natural subtraction has the ordinary integer value for the positive results at 19.",
+      "clause": "takagi-bound",
+      "conclusion": "D(19) = 5 and W*(19) = 2·19−2−5 = 31.",
+      "definitions": "Lemma 3.6 gives D(n) = q + 1_{3·2^(q−2)<n<2^q}, where q is the ceiling of log₂ n.",
+      "dependencies": "Lin v1 §1, Theorem 1.1 and Lemma 3.6, printed p. 9.",
+      "hypotheses": "16 < 19 < 32 gives q = 5. The condition 24 < 19 is false.",
+      "nonvacuity": "The expression reduces to 31. The independent periodic series gives 19T(1/19) = 2334/511 with ceiling 5.",
+      "quantifiers": "The universal formula is evaluated only at n = 19.",
+      "scope_and_credit": "The Takagi bound and ceiling evaluation are credited to Yu-Chia Lin.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An individual graph has finitely many possible spans, bounded by its edge count. The set of graphs on Fin 19 is finite.",
+      "clause": "greatest-attainable-span",
+      "conclusion": "M(19) equals W*(19). The attainment part and bound part supply both directions of the equality.",
+      "definitions": "The set contains exactly the positive spans attained by some admissible graph and coloring.",
+      "dependencies": "Mathlib IsGreatest, Lin v1 Theorems 1.1–1.2 and §11, and the separate pinned upstream formal solution.",
+      "hypotheses": "The fixed vertex count, nonempty graph, palette coverage, properness and interval conditions are all in lin19Attainable.",
+      "nonvacuity": "The one-edge graph supplies a positive attainable span. The pinned theorem supplies a 31-color witness and a universal upper bound.",
+      "quantifiers": "IsGreatest combines membership at W*(19) with a bound on every attainable span.",
+      "scope_and_credit": "Yu-Chia Lin posed the general odd-order question. The upstream proof resolves only the order-19 instance.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7ac2fea0db0f10a402827b2d3556d4ac607efcff2c4798380bc35f78615fe9f7",
+  "repository": "lean4human/L4H-20261208-055218-C99A-LinOrder19IntervalEdgeColoringEquality",
+  "reviewer_operation": "site-review-p1svGiERFfM3-SWW47cDrqkraleKWQ6dpylty4il5s4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five frozen excerpts cover the graph and span domain, proper edge coloring and global palette coverage, contiguous vertex spectra, the Takagi bound at 19, and the exact extremal equality. Section 1 of Lin v1 defines the graph and coloring domain and gives the bounds in Theorems 1.1–1.2. Lemma 3.6 evaluates the ceiling. Section 11, printed p. 31, raises the odd-order equality classification, of which this is the stated order-19 instance. Proposition 11.2 answers order 11. The Blueprint and pinned Lean theorem supply the later order-19 proof.",
+  "source_digest": "112f553f922b86eaaa41402a0544033a2811ba3232956da8ea585751ff9b8e44",
+  "target_id": "proposition"
+}
