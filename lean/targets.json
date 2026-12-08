@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-055218-C99A-LinOrder19IntervalEdgeColoringEquality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $M(n)$ be the maximum span of an interval edge-coloring among all interval-colorable simple graphs on exactly $n$ vertices with at least one edge. Let $T(x)=\\sum_{j=0}^{\\infty}2^{-j}\\operatorname{dist}(2^jx,\\mathbb Z)$ be the Takagi function, and put $D(n)=\\lceil nT(1/n)\\rceil$ and $W^*(n)=2n-2-D(n)$.\n\nDoes the equality $M(19)=W^*(19)$ hold? By Lin's ceiling evaluation in Lemma 3.6, $q=\\lceil\\log_2 19\\rceil=5$, $D(19)=5$, and $W^*(19)=31$. Thus the question is whether an interval edge-coloring on 19 vertices attains span $31$, the universal upper bound.",
+          "title": "Lin’s Order-19 Equality Question for Interval Edge-Coloring",
+          "value": "This instance tests whether the Takagi bound is attained at an odd order outside the two equality families established in the preprint. The exact maximum determines which side of Lin's one-color sandwich holds at order 19."
+        },
+        "zh": {
+          "statement": "设 $M(n)$ 为恰有 $n$ 个顶点、至少有一条边的所有可区间边着色简单图的区间边着色最大跨度。记 Takagi 函数为 $T(x)=\\sum_{j=0}^{\\infty}2^{-j}\\operatorname{dist}(2^jx,\\mathbb Z)$，并定义 $D(n)=\\lceil nT(1/n)\\rceil$ 及 $W^*(n)=2n-2-D(n)$。\n\n等式 $M(19)=W^*(19)$ 是否成立？由 Lin 的引理 3.6 中的上取整公式可得 $q=\\lceil\\log_2 19\\rceil=5$、$D(19)=5$ 及 $W^*(19)=31$。因此问题在于，能否在 19 个顶点的图上达到普适跨度上界 $31$。",
+          "title": "Lin 的 19 阶区间边着色等号问题",
+          "value": "这一特例检验原文已证的两类奇数阶等号族之外，Takagi 上界能否达到。精确最大值决定原文仅相差一种颜色的上下界中，19 阶达到哪一端。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yu-Chia Lin"
+        ],
+        "locator": "arXiv:2612.05310v1, §11, concluding perspective, printed p. 31, first open direction (odd-order equality M(n)=W*(n), beginning at n=15), restricted to n=19.",
+        "path": "README.md",
+        "prior_credit": "Yu-Chia Lin (2026), Theorems 1.1–1.2 and Lemma 3.6, proves 30 ≤ M(19) ≤ 31. The equality families n=2^j+1 and n=3·2^j+1 do not include 19. Proposition 11.2 settles n=11. The TrureTuring team establishes the exact value M(19)=31 via IntervalOrder19.exactOptimum19 (revision 6a75e45ffa17e072af804ba14016546336421869), with a 152-edge attaining witness and a universal upper bound.",
+        "revision": "7ce5257b3e66bd408f4ac9608bd4d70488704aa1",
+        "sha256": "112f553f922b86eaaa41402a0544033a2811ba3232956da8ea585751ff9b8e44"
+      },
+      "state": "preparing",
+      "target_digest": "c38e8f05251bd25c2d11db5a4bb425b80f577d5741f74d203fdf6681f6db2c9b"
+    }
+  }
 }
