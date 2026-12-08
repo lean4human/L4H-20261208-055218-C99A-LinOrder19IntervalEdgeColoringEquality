@@ -24,6 +24,30 @@
           "value": "这一特例检验原文已证的两类奇数阶等号族之外，Takagi 上界能否达到。精确最大值决定原文仅相差一种颜色的上下界中，19 阶达到哪一端。"
         }
       },
+      "review": {
+        "boundary_cases": "The positive-span requirement and coverage force a nonempty edge set. Isolates can take first = stop. Disconnected graphs are allowed. The strict threshold 24 < 19 is false, so the indicator in Lemma 3.6 is zero.",
+        "correspondence": {
+          "conclusion": "The greatest attainable positive span is W*(19) = 31. IsGreatest gives both an attaining graph and the universal span bound.",
+          "correspondence": "Relabel any graph by Fin 19, sort each pair of endpoints, and represent each occupied closed interval [s,e] by [s,e+1). An isolate has empty interval. Reverse the construction by forgetting labels and treating each sorted pair as an undirected edge. Maximizing attained spans over all graphs gives the same value as maximizing each graph’s W(G).",
+          "definitions": "Section 1 defines interval w-coloring, W(G), M(n), and W*(n). The Lean carriers label all 19 vertices by Fin 19, encode unordered edges canonically, and use natural-number colors and half-open vertex spectra.",
+          "hypotheses": "Finite simple graphs have exactly 19 vertices and at least one edge. Colors 1 through a positive span occur, and the coloring is locally proper with contiguous spectra. All components and isolated vertices are allowed.",
+          "reviewer": "site-review-p1svGiERFfM3-SWW47cDrqkraleKWQ6dpylty4il5s4",
+          "scope": "Only n = 19. Orders 15, 21 and 23, the general odd-order classification, and the remaining non-divisible clique-restricted cases of M_r(n) have separate scopes.",
+          "source_statement": "Lin, arXiv:2612.05310v1 §11, printed p. 31, concluding perspective, first direction, specialized to n = 19. The second direction concerns the separate clique-restricted M_r(n)."
+        },
+        "dependencies": "The frozen target imports Mathlib. Lin §1, Theorems 1.1–1.2 and Lemma 3.6 justify the original definitions and specialization. The later complete result is in TrureTuring IntervalOrder19.exactOptimum19.",
+        "domains": "Fin 19 is the whole vertex set. Edges are a finite set of increasing pairs, and palette colors, interval endpoints and spans are natural numbers.",
+        "evidence": {
+          "audit_sha256": "efb1fb072777eb5e6067cc56019fdba98faf5b3f0bf24f8625a59cfc63b36112",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7ac2fea0db0f10a402827b2d3556d4ac607efcff2c4798380bc35f78615fe9f7"
+        },
+        "nonvacuity": "A single edge of color 1 with seventeen isolated vertices meets the assumptions. The pinned upstream theorem also constructs a span-31 coloring.",
+        "preparer": "site-publication-7ce5257b3e66bd408f4ac9608bd4d70488704aa1",
+        "reviewer": "site-review-p1svGiERFfM3-SWW47cDrqkraleKWQ6dpylty4il5s4",
+        "source_sha256": "112f553f922b86eaaa41402a0544033a2811ba3232956da8ea585751ff9b8e44",
+        "target_digest": "c38e8f05251bd25c2d11db5a4bb425b80f577d5741f74d203fdf6681f6db2c9b"
+      },
       "source": {
         "authors": [
           "Yu-Chia Lin"
@@ -34,7 +58,7 @@
         "revision": "7ce5257b3e66bd408f4ac9608bd4d70488704aa1",
         "sha256": "112f553f922b86eaaa41402a0544033a2811ba3232956da8ea585751ff9b8e44"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c38e8f05251bd25c2d11db5a4bb425b80f577d5741f74d203fdf6681f6db2c9b"
     }
   }
